@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="강의노트와 AI 학습 대화를 연결하는 개인 복습 워크스페이스">
+  <title>StudyTrace — 나의 복습 워크스페이스</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./sorbet.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip">본문으로 이동</a>
+  <aside class="sidebar" aria-label="워크스페이스">
+    <a class="logo" href="./"><img width="38" height="38" src="./assets/mark.svg" alt=""><span>Study<span>Trace</span><small>STUDY WORKSPACE</small></span></a>
+    <div class="nav-wrap"><p class="nav-label">워크스페이스</p><nav aria-label="학습 단계" id="nav"></nav></div>
+    <div class="sidebar-bottom" id="storage-note"></div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb">워크스페이스 <span>/</span> <strong id="breadcrumb"></strong></div><a class="button button-neutral compact" href="./">PDF 채팅으로</a><button id="sample-top" class="button button-neutral compact" type="button">샘플 불러오기</button></header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="footer"><span>StudyTrace <i></i> 인공지능창의설계</span><span>개인 학습 워크스페이스</span></footer>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="source" aria-labelledby="source-title"></dialog>
+</body>
+</html>

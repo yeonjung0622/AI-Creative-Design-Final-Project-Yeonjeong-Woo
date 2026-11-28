@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f6">
+  <meta name="description" content="강의 PDF로 질문하고 개념별로 복습하는 학습 워크스페이스">
+  <title>StudyTrace — PDF 학습 채팅</title>
+  <link rel="icon" href="./assets/mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./study.css">
+  <link rel="stylesheet" href="./sorbet.css">
+  <link rel="stylesheet" href="./pdf-panel.css">
+  <script type="module" src="./study.mjs"></script>
+</head>
+<body>
+  <a href="#main" class="skip">본문으로 이동</a>
+  <div class="study-shell">
+    <aside class="study-nav">
+      <a class="study-brand" href="#chat"><img src="./assets/mark.svg" width="38" height="38" alt=""><span>StudyTrace<small>PDF STUDY WORKSPACE</small></span></a>
+      <nav class="study-links" aria-label="학습 메뉴">
+        <a href="#chat" id="chat-link">학습 채팅</a>
+        <a href="#review" id="review-link">복습 검색</a>
+        <a href="#settings" id="settings-link">API 설정 · 이용 안내</a>
+      </nav>
+      <div class="study-nav-label">내 학습 세션</div>
+      <button class="study-new" id="new-session" type="button">＋ 새 학습 시작</button>
+      <div class="study-sessions" id="sessions"></div>
+      <div class="study-legacy"><a href="./import.html">기존 대화 가져오기 ↗</a><small>PDF·대화는 이 브라우저에 저장돼요. 공용 기기에서는 사용 후 세션을 삭제하세요.</small><a href="#settings">개인정보·전송 안내</a></div>
+    </aside>
+    <main class="study-main" id="main" tabindex="-1"></main>
+    <aside id="source" class="source-panel" aria-labelledby="source-title" hidden>
+      <header class="source-panel-head">
+        <div><p class="study-kicker">PDF / ORIGINAL</p><h2 id="source-title">PDF 원문</h2><p id="source-name"></p></div>
+        <button id="source-close" class="button button-neutral compact" type="button">PDF 닫기</button>
+      </header>
+      <div class="source-panel-tools">
+        <span id="source-position" aria-live="polite">연속 스크롤</span>
+        <form id="source-jump"><label for="source-page">페이지</label><input id="source-page" type="number" min="1" value="1" inputmode="numeric" required><button class="button button-neutral compact" type="submit">이동</button></form>
+      </div>
+      <div id="source-body" class="source-scroll" tabindex="0" aria-label="PDF 원문 연속 스크롤"></div>
+    </aside>
+  </div>
+  <dialog id="delete-session-dialog" class="study-delete-dialog" aria-labelledby="delete-session-title" aria-describedby="delete-session-description">
+    <h2 id="delete-session-title">대화를 삭제할까요?</h2>
+    <p id="delete-session-name" class="study-delete-name"></p>
+    <p id="delete-session-description">이 브라우저에 저장된 이 세션의 대화, PDF, 복습 기록이 함께 삭제돼요. 삭제한 내용은 복구할 수 없어요.</p>
+    <p id="delete-session-error" role="alert"></p>
+    <div class="study-delete-actions">
+      <button type="button" id="cancel-delete-session" class="button button-neutral" autofocus>취소</button>
+      <button type="button" id="confirm-delete-session" class="button study-delete-confirm">삭제</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
